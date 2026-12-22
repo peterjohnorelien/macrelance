@@ -2,18 +2,223 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MacRelance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacRelance — Réparation & upgrade MacBook (Saint-Lys, Muret, Toulouse)</title>
+  <meta name="description" content="Remise à neuf de MacBook : upgrade SSD, extension RAM, installation macOS et diagnostic local à Saint-Lys, Muret et Toulouse.">
   <style>
-    body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px;background:#0f172a;color:#f8fafc;line-height:1.5}
-    h1{margin:0 0 8px}
-    p{color:#cbd5e1}
-    a{display:inline-block;margin-top:12px;padding:10px 16px;background:#38bdf8;color:#082f49;text-decoration:none;border-radius:6px;font-weight:700}
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #162033;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-ink: #082f49;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+    .zone { font-size: 0.9rem; color: var(--muted); }
+    .hero { padding: 36px 0 28px; }
+    h1 { margin: 0 0 12px; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+    .lead { margin: 0 0 22px; color: var(--muted); max-width: 62ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+    h2 { margin: 36px 0 14px; font-size: 1.35rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .diag-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 12px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 96px; margin-top: 12px; resize: vertical; }
+    .form-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .status { font-size: 0.9rem; color: var(--accent); }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
-  <h1>MacRelance</h1>
-  <p>Réparation et upgrade MacBook (SSD, RAM, macOS) — Saint-Lys, Muret, Toulouse.</p>
-  <a href="mailto:contact@macrelance.fr">Demander un diagnostic</a>
+  <div class="wrap">
+    <header>
+      <div class="brand">MacRelance</div>
+      <div class="zone">Saint-Lys · Muret · Toulouse</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Donnez une seconde vie à votre MacBook.</h1>
+        <p class="lead">
+          Upgrade SSD, extension RAM, installation propre de macOS et remise en état sur machines compatibles
+          — sans racheter un ordinateur neuf.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#diagnostic">Demander un diagnostic</a>
+          <button class="btn btn-ghost" type="button" id="copy-mail">Copier contact@macrelance.fr</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Prestations</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Upgrade SSD</h3>
+            <p>Remplacement par un SSD plus rapide ou plus capacitaire, clonage ou installation propre selon votre besoin.</p>
+          </article>
+          <article class="card">
+            <h3>Extension RAM</h3>
+            <p>Ajout ou remplacement de barrettes mémoire sur les modèles non soudés pour fluidifier le multitâche.</p>
+          </article>
+          <article class="card">
+            <h3>macOS & nettoyage</h3>
+            <p>Réinstallation système, dépoussiérage interne et vérification thermique avant restitution.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="diagnostic">
+        <h2>Demander un diagnostic</h2>
+        <form class="diag-box" id="diag-form">
+          <div class="form-grid">
+            <div>
+              <label for="model">Modèle / année</label>
+              <input id="model" name="model" type="text" placeholder="Ex. MacBook Pro 13&quot; 2015" required>
+            </div>
+            <div>
+              <label for="service">Besoin principal</label>
+              <select id="service" name="service">
+                <option value="Diagnostic complet">Diagnostic complet</option>
+                <option value="Upgrade SSD">Upgrade SSD</option>
+                <option value="Extension RAM">Extension RAM</option>
+                <option value="Installation / récupération macOS">Installation / récupération macOS</option>
+              </select>
+            </div>
+            <div>
+              <label for="city">Ville / secteur</label>
+              <input id="city" name="city" type="text" placeholder="Saint-Lys, Muret, Toulouse...">
+            </div>
+          </div>
+          <textarea id="details" name="details" placeholder="Symptômes, lenteurs, stockage actuel, urgence..."></textarea>
+          <div class="form-footer">
+            <button class="btn btn-primary" type="submit">Préparer l'e-mail</button>
+            <span class="status" id="status" role="status"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <span>MacRelance — Dépannage & remise à niveau MacBook</span>
+      <a href="mailto:contact@macrelance.fr" style="color: var(--accent);">contact@macrelance.fr</a>
+    </footer>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-mail');
+    const statusEl = document.getElementById('status');
+    const form = document.getElementById('diag-form');
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('contact@macrelance.fr');
+        copyBtn.textContent = 'Adresse copiée';
+        setTimeout(() => { copyBtn.textContent = 'Copier contact@macrelance.fr'; }, 2000);
+      } catch {
+        window.location.href = 'mailto:contact@macrelance.fr';
+      }
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const model = document.getElementById('model').value.trim();
+      const service = document.getElementById('service').value;
+      const city = document.getElementById('city').value.trim();
+      const details = document.getElementById('details').value.trim();
+
+      const subject = encodeURIComponent(`[MacRelance] ${service} — ${model}`);
+      const body = encodeURIComponent(
+        `Modèle : ${model}\nPrestation : ${service}\nSecteur : ${city || 'Non précisé'}\n\nDétails :\n${details}`
+      );
+      statusEl.textContent = 'Ouverture de votre messagerie...';
+      window.location.href = `mailto:contact@macrelance.fr?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
+
