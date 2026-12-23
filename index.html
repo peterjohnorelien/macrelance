@@ -174,8 +174,10 @@
             <div>
               <label for="city">Ville / secteur</label>
               <input id="city" name="city" type="text" placeholder="Saint-Lys, Muret, Toulouse...">
-            </div>
-          </div>
+            </div><div>
+  <label for="contact">Téléphone ou e-mail</label>
+  <input id="contact" name="contact" type="text" placeholder="06... ou client@exemple.fr">
+</div>          </div>
           <textarea id="details" name="details" placeholder="Symptômes, lenteurs, stockage actuel, urgence..."></textarea>
           <div class="form-footer">
             <button class="btn btn-primary" type="submit">Préparer l'e-mail</button>
@@ -187,7 +189,7 @@
 
     <footer>
       <span>MacRelance — Dépannage & remise à niveau MacBook</span>
-      <a href="mailto:contact@macrelance.fr" style="color: var(--accent);">peterjohnorelien@gmail.comfr</a>
+      <a href="mailto:peterjohnorelien@gmail.com" style="color: var(--accent);">peterjohnorelien@gmail.comfr</a>
     </footer>
   </div>
 
@@ -210,14 +212,12 @@
       e.preventDefault();
       const model = document.getElementById('model').value.trim();
       const service = document.getElementById('service').value;
-      const city = document.getElementById('city').value.trim();
-      const details = document.getElementById('details').value.trim();
-
+      const city = document.getElementById('city').value.trim();      const details = document.getElementById('details').value.trim();
+const contact = document.getElementById('contact').value.trim();
       const subject = encodeURIComponent(`[MacRelance] ${service} — ${model}`);
-      const body = encodeURIComponent(
-        `Modèle : ${model}\nPrestation : ${service}\nSecteur : ${city || 'Non précisé'}\n\nDétails :\n${details}`
-      );
-      statusEl.textContent = 'Ouverture de votre messagerie...';
+    const body = encodeURIComponent(
+  `Modèle : ${model}\nPrestation : ${service}\nSecteur : ${city || 'Non précisé'}\nContact : ${contact || 'Non précisé'}\nDétails : ${details || 'Aucun'}`
+);      statusEl.textContent = 'Ouverture de votre messagerie...';
       window.location.href = `mailto:peterjohnorelien@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
